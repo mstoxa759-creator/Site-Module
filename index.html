@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Страховая</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Arial;background:#f0f0f0;display:flex;flex-direction:column}
+.header{background:#333;color:#fff;padding:10px 15px;display:flex;justify-content:space-between;align-items:center}
+.header button{padding:6px 15px;background:#555;color:#fff;border:none;border-radius:4px;cursor:pointer;margin-left:5px}
+.header button.active{background:#fff;color:#333}
+.container{max-width:800px;margin:20px auto;flex:1;width:100%;padding:0 20px}
+.block{display:none;background:#fff;padding:25px;border-radius:6px}
+.block.active{display:block}
+input,select,textarea{width:100%;padding:8px 10px;margin:5px 0 12px 0;border:1px solid #ccc;border-radius:4px}
+.row{display:flex;gap:15px;flex-wrap:wrap}
+.row>div{flex:1;min-width:180px}
+.full{flex:1 1 100%}
+label{font-weight:bold;font-size:14px}
+button{padding:8px 25px;background:#333;color:#fff;border:none;border-radius:4px;cursor:pointer}
+.btn-green{background:#2e7d32}
+.btn-red{background:#c62828}
+.btn-orange{background:#e67e22}
+.msg{background:#c8e6c9;color:#1b5e20;padding:10px;border-radius:4px;margin:10px 0;display:none}
+.msg.show{display:block}
+.item{background:#f9f9f9;padding:10px 15px;margin:6px 0;border-left:3px solid #333;display:flex;justify-content:space-between;align-items:center}
+.tag{padding:2px 12px;background:#ffc107;font-size:12px;border-radius:10px}
+.tag.green{background:#2e7d32;color:#fff}
+.tag.blue{background:#1565c0;color:#fff}
+hr{margin:20px 0;border:none;border-top:1px solid #ddd}
+.footer{background:#333;color:#fff;text-align:center;padding:12px;margin-top:20px;flex-shrink:0}
+.cart-item{background:#fff3e0;padding:10px 15px;margin:6px 0;border-left:3px solid #e67e22;display:flex;justify-content:space-between;align-items:center}
+.cart-total{background:#e67e22;color:#fff;padding:10px;text-align:center;border-radius:4px;margin:10px 0;font-weight:bold}
+.cart-empty{color:#999;text-align:center;padding:30px 0}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div><b>Страховая</b></div>
+<div>
+<button class="active" onclick="show('register')">Регистрация</button>
+<button onclick="show('login')">Вход</button>
+<button onclick="show('cabinet')">Кабинет</button>
+<button onclick="show('cart')">Корзина</button>
+</div>
+</div>
+
+<div class="container">
+
+<!-- РЕГИСТРАЦИЯ -->
+<div id="registerBlock" class="block active">
+<h2>Регистрация</h2>
+<div class="row">
+<div><label>Логин</label><input type="text"></div>
+<div><label>Пароль</label><input type="password"></div>
+<div class="full"><label>ФИО</label><input type="text"></div>
+<div><label>Телефон</label><input type="text"></div>
+<div><label>E-mail</label><input type="email"></div>
+</div>
+<button class="btn-green" onclick="cabinet()">Зарегистрироваться</button>
+</div>
+
+<!-- ВХОД -->
+<div id="loginBlock" class="block">
+<h2>Вход</h2>
+<div class="row">
+<div><label>Логин</label><input type="text"></div>
+<div><label>Пароль</label><input type="password"></div>
+</div>
+<button onclick="cabinet()">Войти</button>
+</div>
+
+<!-- КАБИНЕТ -->
+<div id="cabinetBlock" class="block">
+<h2>Добро пожаловать!</h2>
+
+<h3>Новая заявка</h3>
+<div class="row">
+<div><label>Объект</label>
+<select>
+<option>ул. Ленина 10</option>
+<option>пр. Мира 5</option>
+<option>ул. Гагарина 22</option>
+<option>ул. Пушкина 8</option>
+</select></div>
+<div><label>Дата</label><input type="date"></div>
+</div>
+<button class="btn-green" onclick="ok('appMsg')">Отправить заявку</button>
+<div id="appMsg" class="msg"></div>
+
+<hr>
+
+<h3>Мои заявки</h3>
+<div class="item"><div><b>ул. Ленина 10</b><br><span style="font-size:13px;color:#666;">15.07.2026</span></div><span class="tag">Новая</span></div>
+<div class="item"><div><b>пр. Мира 5</b><br><span style="font-size:13px;color:#666;">20.07.2026</span></div><span class="tag blue">В работе</span></div>
+<div class="item"><div><b>ул. Гагарина 22</b><br><span style="font-size:13px;color:#666;">05.07.2026</span></div><span class="tag green">Завершена</span></div>
+
+<hr>
+
+<h3>Отзыв</h3>
+<div class="row">
+<div><label>Заявка</label>
+<select><option>ул. Ленина 10</option><option>пр. Мира 5</option><option>ул. Гагарина 22</option></select></div>
+<div><label>Оценка</label>
+<select><option>Отлично</option><option>Хорошо</option><option>Средне</option><option>Плохо</option></select></div>
+<div class="full"><label>Комментарий</label><textarea rows="2"></textarea></div>
+</div>
+<button class="btn-green" onclick="ok('reviewMsg')">Отправить</button>
+<div id="reviewMsg" class="msg"></div>
+
+<h3>Мои отзывы</h3>
+<div class="item"><div><b>Отлично</b><br><span style="font-size:13px;color:#666;">Всё быстро и качественно</span></div><span style="font-size:12px;color:#999;">06.07.2026</span></div>
+<div class="item"><div><b>Хорошо</b><br><span style="font-size:13px;color:#666;">Нормально, но долго</span></div><span style="font-size:12px;color:#999;">12.07.2026</span></div>
+
+<br>
+<button class="btn-red" onclick="show('login')">Выйти</button>
+</div>
+
+<!-- КОРЗИНА (МУЛЯЖ) -->
+<div id="cartBlock" class="block">
+<h2>Корзина</h2>
+<p style="color:#666;margin-bottom:15px;">Выбранные объекты для страхования</p>
+
+<!-- Товары в корзине -->
+<div class="cart-item">
+<div><b>ул. Ленина 10</b><br><span style="font-size:13px;color:#666;">Дата: 15.07.2026</span></div>
+<button class="btn-red" style="padding:4px 12px;font-size:12px;">Удалить</button>
+</div>
+
+<div class="cart-item">
+<div><b>пр. Мира 5</b><br><span style="font-size:13px;color:#666;">Дата: 20.07.2026</span></div>
+<button class="btn-red" style="padding:4px 12px;font-size:12px;">Удалить</button>
+</div>
+
+<div class="cart-item">
+<div><b>ул. Гагарина 22</b><br><span style="font-size:13px;color:#666;">Дата: 05.07.2026</span></div>
+<button class="btn-red" style="padding:4px 12px;font-size:12px;">Удалить</button>
+</div>
+
+<div class="cart-total">Всего: 3 заявки</div>
+
+<!-- Кнопки -->
+<button class="btn-green" onclick="ok('cartMsg')">Оформить все</button>
+<button class="btn-red" onclick="ok('cartMsg')">Очистить корзину</button>
+<div id="cartMsg" class="msg"></div>
+
+<br>
+<button onclick="show('cabinet')">Назад в кабинет</button>
+</div>
+
+</div>
+
+<div class="footer">2026 Страховая</div>
+
+<script>
+function show(n){
+var b=document.querySelectorAll('.block');
+for(var i=0;i<b.length;i++)b[i].classList.remove('active');
+document.getElementById(n+'Block').classList.add('active');
+var btns=document.querySelectorAll('.header button');
+for(var j=0;j<btns.length;j++)btns[j].classList.remove('active');
+if(n=='register')btns[0].classList.add('active');
+if(n=='login')btns[1].classList.add('active');
+if(n=='cabinet')btns[2].classList.add('active');
+if(n=='cart')btns[3].classList.add('active');
+}
+function cabinet(){show('cabinet')}
+
+function ok(id){
+var el=document.getElementById(id);
+if(!el)return;
+el.className='msg show';
+el.textContent='Готово!';
+setTimeout(function(){el.className='msg';},2000);
+}
+</script>
+
+</body>
+</html>
